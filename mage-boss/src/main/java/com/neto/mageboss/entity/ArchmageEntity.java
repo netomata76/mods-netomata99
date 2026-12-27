@@ -80,7 +80,7 @@ public class ArchmageEntity extends Evoker {
     }
 
     @Override
-    protected int getExperienceReward() {
+    public int getExperienceReward() {
         return 150;
     }
 

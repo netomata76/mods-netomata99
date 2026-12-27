@@ -47,10 +47,10 @@ public class BlessedCandleItem extends Item {
             }
             if (!horrors.isEmpty()) {
                 ((ServerLevel) level).sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.0D, player.getZ(), 30, 2.0D, 1.0D, 2.0D, 0.05D);
-                level.playSound(null, player.blockPosition(), SoundEvents.BLOCK_BELL_USE, SoundSource.PLAYERS, 1.0F, 1.2F);
+                level.playSound(null, player.blockPosition(), SoundEvents.BELL_USE, SoundSource.PLAYERS, 1.0F, 1.2F);
                 player.displayClientMessage(Component.translatable("item.pesadilla.blessed_candle.repel"), true);
             } else {
-                level.playSound(null, player.blockPosition(), SoundEvents.BLOCK_BELL_USE, SoundSource.PLAYERS, 0.5F, 1.2F);
+                level.playSound(null, player.blockPosition(), SoundEvents.BELL_USE, SoundSource.PLAYERS, 0.5F, 1.2F);
             }
             player.getCooldowns().addCooldown(this, 100);
             stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));

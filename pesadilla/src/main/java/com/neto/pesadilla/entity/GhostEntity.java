@@ -49,10 +49,10 @@ public class GhostEntity extends Vex {
     }
 
     @Override
-    public boolean doHurtTarget(LivingEntity target) {
+    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
         boolean hurt = super.doHurtTarget(target);
-        if (hurt) {
-            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
+        if (hurt && target instanceof LivingEntity living) {
+            living.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
         }
         return hurt;
     }
@@ -72,7 +72,7 @@ public class GhostEntity extends Vex {
         } else {
             // Grito de vez en cuando
             if (this.random.nextInt(300) == 0) {
-                this.level().playSound(null, this.blockPosition(), SoundEvents.ENTITY_GHAST_SCREAM, SoundSource.HOSTILE, 1.0F, 0.7F + this.random.nextFloat() * 0.5F);
+                this.level().playSound(null, this.blockPosition(), SoundEvents.GHAST_SCREAM, SoundSource.HOSTILE, 1.0F, 0.7F + this.random.nextFloat() * 0.5F);
             }
         }
     }

@@ -52,10 +52,10 @@ public class ShadeEntity extends Spider {
     }
 
     @Override
-    public boolean doHurtTarget(LivingEntity target) {
+    public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
         boolean hurt = super.doHurtTarget(target);
-        if (hurt) {
-            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
+        if (hurt && target instanceof LivingEntity living) {
+            living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
         }
         return hurt;
     }

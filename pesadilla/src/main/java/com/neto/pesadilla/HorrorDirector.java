@@ -30,10 +30,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  */
 public class HorrorDirector {
     private static final SoundEvent[] WHISPERS = new SoundEvent[] {
-            SoundEvents.AMBIENT_CAVE,
-            SoundEvents.ENTITY_ENDERMAN_STARE,
-            SoundEvents.ENTITY_WARDEN_HEARTBEAT,
-            SoundEvents.ENTITY_PHANTOM_AMBIENT
+            SoundEvents.AMBIENT_CAVE.value(),
+            SoundEvents.ENDERMAN_STARE,
+            SoundEvents.WARDEN_HEARTBEAT,
+            SoundEvents.PHANTOM_AMBIENT
     };
 
     @SubscribeEvent
@@ -92,7 +92,7 @@ public class HorrorDirector {
             BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, pos.getY(), z));
             Mob entity = (Mob) type.spawn(level, ground.above(), MobSpawnType.EVENT);
             if (entity != null) {
-                level.playSound(null, ground, SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.8F, 0.5F);
+                level.playSound(null, ground, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.8F, 0.5F);
                 if (random.nextFloat() < 0.5F) {
                     player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
                 }

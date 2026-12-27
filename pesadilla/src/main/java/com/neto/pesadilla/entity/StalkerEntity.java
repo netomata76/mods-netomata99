@@ -100,12 +100,21 @@ public class StalkerEntity extends EnderMan {
                     double y = this.getY() + this.random.nextInt(8) - 4;
                     double z = this.getZ() + (this.random.nextDouble() - 0.5D) * 32.0D;
                     if (this.randomTeleport(x, y, z, true)) {
-                        this.level().playSound(null, player.blockPosition(), SoundEvents.ENTITY_ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.8F, 0.6F);
+                        this.level().playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 0.8F, 0.6F);
                         player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
                     }
                 }
             }
         }
+    }
+
+    private boolean isLookingAtMe(Player player) {
+        net.minecraft.world.phys.Vec3 look = player.getViewVector(1.0F).normalize();
+        net.minecraft.world.phys.Vec3 toMe = new net.minecraft.world.phys.Vec3(
+                this.getX() - player.getX(),
+                this.getEyeY() - player.getEyeY(),
+                this.getZ() - player.getZ()).normalize();
+        return look.dot(toMe) > 0.85D && player.hasLineOfSight(this);
     }
 
     @Override

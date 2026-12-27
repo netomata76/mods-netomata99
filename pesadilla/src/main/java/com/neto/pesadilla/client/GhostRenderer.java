@@ -8,12 +8,12 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.ResourceLocation;
 
-public class GhostRenderer extends MobRenderer<GhostEntity, VexModel> {
+public class GhostRenderer extends MobRenderer<GhostEntity, VexModel<GhostEntity>> {
     private static final ResourceLocation TEXTURE =
             new ResourceLocation("minecraft", "textures/entity/illager/vex.png");
 
     public GhostRenderer(EntityRendererProvider.Context context) {
-        super(context, new VexModel(context.bakeLayer(ModelLayers.VEX)), 0.3F);
+        super(context, new VexModel<>(context.bakeLayer(ModelLayers.VEX)), 0.3F);
     }
 
     @Override
